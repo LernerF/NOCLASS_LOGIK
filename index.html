@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нечёткие величины · Вариант 15</title>
+<link rel="stylesheet" href="style.css">
+<header><div><small>МАИ &nbsp; / &nbsp; НЕКЛАССИЧЕСКИЕ ЛОГИКИ &nbsp; / &nbsp; 15</small>
+<h1>Нечёткие величины</h1></div><button id="save">↓ Сохранить журнал</button></header>
+<main>
+<section>
+<h2>01 &nbsp; Распределение Пуассона</h2>
+<p>Задайте параметры от 0 до 100. На графике показаны степени принадлежности μ(x).</p>
+<form id="calc">
+<label>λ для A<input id="a" type="number" step="any" value="4"></label>
+<label>Операция<select id="op"><option value="+">A + B</option><option value="-">A − B</option><option value="*">A × B</option><option value="/">A / B</option><option value="?">Сравнение</option></select></label>
+<label>λ для B<input id="b" type="number" step="any" value="10"></label>
+<button>Вычислить</button></form>
+<div id="result" aria-live="polite"></div>
+</section>
+<section>
+<h2>02 &nbsp; Кластерный анализ</h2>
+<p>При повторном запуске с тем же зерном выборка сохраняется. Можно сравнить два способа разбиения.</p>
+<form id="analysis">
+<label>Объекты<input id="n" type="number" value="150"></label>
+<label>Зерно<input id="seed" type="number" value="15"></label>
+<label>Режим<select id="mode"><option value="k">Число групп</option><option value="threshold">Порог диаметра</option></select></label>
+<label><span id="param">Группы K</span><input id="limit" type="number" step="any" value="4"></label>
+<button>Разбить</button></form>
+<div id="groups" aria-live="polite"></div>
+</section>
+<section><h2>03 &nbsp; Журнал сеанса</h2><p>Файл .log включает полные таблицы значений. Сохраните его до закрытия страницы.</p><div id="history"></div></section>
+</main>
+<script src="lib/poisson.js"></script>
+<script src="lib/clusters.js"></script>
+<script src="app.js"></script>
+</html>
